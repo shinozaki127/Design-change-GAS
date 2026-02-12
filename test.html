@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    #fill {
+      position: fixed;
+      left: 0px;
+      top: 0px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: auto;
+      margin: 0px;
+      padding: 0px;
+      word-break: break-word;
+    }
+  </style>
+  <meta name="    <base target=" _top">
+  viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <h1 id="fill"></h1>
+  <form method="POST" action="<?= deployURL ?>">
+    <?output._ = testHTML?>
+  </form>
+  <center style="margin: 3% auto">
+    <p><a href="<?=deployURL ?>">前の画面へ戻る</a></p>
+  </center>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+        /* ── 表示するテキスト ── */
+        const text = "まだ作っていなかんべや";
+
+        /* ── テキストを入れるブロック ── */
+        const fill = document.getElementById("fill");
+
+        /* ── はみ出すまで文字サイズを大きく ── */
+        let fsize = 0;
+        fill.textContent = text;
+        do {
+          fill.style.fontSize = ++fsize + "px";
+        } while (text && fill.scrollHeight <= window.innerHeight);
+
+        /* ── 文字サイズ決定 ── */
+        fill.style.fontSize = --fsize + "px";
+        fill.classList.add("fix");
+      });
+  </script>
+</body>
+
+</html>

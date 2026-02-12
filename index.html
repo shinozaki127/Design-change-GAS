@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=100%">
+  <base target="_top">
+  <style>
+    body {
+      /* display: flex; */
+      /* justify-content: center; */
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 　ヘッドタグ */
+    h1 {
+      padding: 0 0.4em 0.2em;
+      border-bottom: 3px solid #008080;
+      background-color: #ffffff;
+      color: #333333;
+
+
+    }
+
+    table {
+      width: 100%;
+    }
+
+    /* テーブルタグ */
+    tr {
+      border: solid #dfdfdf;
+    }
+
+    #customers {
+      font-family: Arial, Helvetica, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    td,
+    th {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:hover {
+      background-color: #ddd;
+    }
+
+    th {
+      position: sticky;
+      top: 60px;
+      z-index: 9999;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      text-align: left;
+      background-color: #008080;
+      color: white;
+      text-align: center;
+    }
+
+    /* セレクトタグ */
+    .cp_ipselect06 {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      margin: 2em auto;
+    }
+
+    .cp_ipselect06 .cp_sl06 {
+      position: relative;
+      width: 100%;
+      height: 48px;
+      cursor: pointer;
+      text-overflow: ellipsis;
+      /*テキストがオーバーしたら'...'で省略*/
+      z-index: 1;
+      /* 標準のスタイルを無効にしborder-bottomを設定 */
+      border: none;
+      appearance: none;
+      outline: none;
+      background: transparent;
+      border-radius: 0;
+      border-bottom: 1px solid #666666;
+    }
+
+    /*プルダウンの三角を設定*/
+    .cp_ipselect06::after {
+      position: absolute;
+      right: 15px;
+      content: '';
+      width: 16px;
+      height: 8px;
+      background: #666666;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .cp_sl06_selectlabel {
+      position: absolute;
+      left: 0;
+      top: 10px;
+      color: #666666;
+      transition: 0.2s ease all;
+    }
+
+    /*選択した際の動き:「Choose」の文字*/
+    .cp_sl06:focus~.cp_sl06_selectlabel,
+    .cp_sl06:valid~.cp_sl06_selectlabel {
+      color: #da3c41;
+      top: -20px;
+      transition: 0.2s ease all;
+      font-size: 80%;
+    }
+
+    /*選択した際の動き:セレクト下のライン*/
+    .cp_sl06_selectbar {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+
+    .cp_sl06_selectbar:before,
+    .cp_sl06_selectbar:after {
+      bottom: 1px;
+      content: '';
+      width: 0;
+      height: 2px;
+      position: absolute;
+      background: #da3c41;
+      transition: 0.2s ease all;
+    }
+
+    .cp_sl06_selectbar:before {
+      left: 50%;
+    }
+
+    .cp_sl06_selectbar:after {
+      right: 50%;
+    }
+
+    /*focus時の設定*/
+    .cp_ipselect06 .cp_sl06:focus {
+      border-bottom: 1px solid transparent;
+    }
+
+    .cp_sl06:focus~.cp_sl06_selectbar:before,
+    .cp_sl06:focus~.cp_sl06_selectbar:after {
+      width: 50%;
+    }
+
+    /* サブミットボタン 職場選択*/
+    a.updateselect {
+      display: block;
+      text-align: center;
+      vertical-align: middle;
+      text-decoration: none;
+      position: relative;
+      width: 120px;
+      margin: auto;
+      padding: 1rem 4rem;
+      font-weight: bold;
+      border-radius: 10px;
+      color: #1b51d0;
+      border: 3px solid #1b51d0;
+      box-shadow: 5px 5px #1b51d0;
+      transition: 0.3s ease-in-out;
+      font-size: 15px;
+    }
+
+    a.updateselect:hover {
+      box-shadow: none;
+      transform: translate(5px, 5px);
+      color: #1b51d0;
+    }
+
+    button {
+      display: flex;
+      justify-content: center;
+      background-color: #ffffff;
+      border: none;
+    }
+
+    /* サブミットボタン */
+    a.update {
+      display: block;
+      text-align: center;
+      vertical-align: middle;
+      text-decoration: none;
+      position: relative;
+      width: 120px;
+      margin: auto;
+      padding: 1rem 4rem;
+      font-weight: bold;
+      border-radius: 10px;
+      color: #008080;
+      border: 3px solid #008080;
+      box-shadow: 5px 5px #008080;
+      transition: 0.3s ease-in-out;
+      font-size: 30px;
+    }
+
+    a.update:hover {
+      box-shadow: none;
+      transform: translate(5px, 5px);
+      color: #008080;
+    }
+
+    button {
+      display: flex;
+      justify-content: center;
+      background-color: #ffffff;
+      border: none;
+    }
+
+    /* セレクトボックス(職場名選択) */
+
+    .field {
+      display: flex;
+      justify-content: space-evenly;
+      margin: 3% auto;
+    }
+
+    .selectbox-5 {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .selectbox-5::after {
+      position: absolute;
+      right: 15px;
+      width: 10px;
+      height: 7px;
+      background-color: #535353;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      content: '';
+      pointer-events: none;
+    }
+
+    .selectbox-5 select {
+      appearance: none;
+      min-width: 230px;
+      height: 2.8em;
+      padding: .4em calc(.8em + 30px) .4em .8em;
+      border: none;
+      border-bottom: 2px solid #1b51d0;
+      background-color: #fff;
+      color: #333333;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .selectbox-5 select:focus {
+      outline: none;
+    }
+
+    /* パンくずリスト */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      color: #008080;
+      font-size: 10px;
+    }
+
+    .breadcrumb button:not(:last-of-type)::after {
+      content: "/";
+      margin: 0 .6em;
+      /* 記号の左右の余白 */
+      color: #444;
+      /* 記号の色 */
+      /* border-bottom: solid 1px #008080 */
+    }
+
+    .but {
+      font-size: 15px;
+      color: #1b51d0;
+      border-bottom: solid 1px #1b51d0;
+    }
+
+    /* インプットタグ */
+
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color: #008080;
+      --color_rgb: 0, 80, 80;
+    }
+
+    input {
+      font-family: inherit;
+      font-size: inherit;
+      border-radius: 0.25rem;
+      border: 1px solid #008080;
+      outline: none;
+      padding: 0.375em 0.75em;
+    }
+
+    input:focus {
+      border-color: rgba(var(--color_rgb), 0.5);
+      box-shadow: 0 0 3px 1px rgba(var(--color_rgb), 0.5);
+      h
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--color);
+    }
+
+    .toggle-button-4 {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 75px;
+      height: 35px;
+      border-radius: 50px;
+      box-sizing: content-box;
+      background-color: #ff8d8d33;
+      cursor: pointer;
+      transition: background-color .2s;
+    }
+
+    .toggle-button-4:has(:checked) {
+      background-color: #75bbff33;
+    }
+
+    .toggle-button-4::before {
+      position: absolute;
+      left: 2px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #ff8d8d;
+      content: '';
+      transition: left .2s;
+    }
+
+    .toggle-button-4:has(:checked)::before {
+      left: 39px;
+      background-color: #75bbff;
+    }
+
+    .toggle-button-4::after {
+      position: relative;
+      left: 19px;
+      transform: translateX(-50%);
+      color: #fff;
+      font-weight: 600;
+      font-size: .7em;
+      content: '未承認';
+      transition: left .2s;
+    }
+
+    .toggle-button-4:has(:checked)::after {
+      left: 56px;
+      position: relative;
+      font-size: .7em;
+      content: '承認';
+    }
+
+    .toggle-button-4 input {
+      display: none;
+    }
+
+    .button-37 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 350px;
+      margin: 0 auto;
+      padding: .9em 2em;
+      border: 1px solid #2589d0;
+      border-radius: 25px;
+      background-color: #fff;
+      color: #2589d0;
+      font-size: 1em;
+    }
+
+    .button-37:focus {
+      color: transparent;
+    }
+
+    .button-37:focus::before {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%232589d0%22%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(0%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(45%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.125s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(90%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.25s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(135%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.375s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(180%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.5s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(225%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.625s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(270%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.75s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M14%200%20H18%20V8%20H14%20z%22%20transform%3D%22rotate(315%2016%2016)%22%20opacity%3D%22.1%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20from%3D%221%22%20to%3D%22.1%22%20begin%3D%220.875s%22%20dur%3D%221s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%3C%2Fsvg%3E') no-repeat center / 1.7em;
+      content: '';
+    }
+  </style>
+
+</head>
+
+
+<body>
+  <form method="POST" action="<?= deployURL ?>">
+    <?output._ = formHTML?>
+  </form>
+</body>
+
+</html>
